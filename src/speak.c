@@ -86,7 +86,7 @@ struct bst {
 
     int base, top, level, voice, rate;
     /* dict1995: the 2006 English build looks a word up in the 1995 build's
-       dictionary when its own has no entry. Off by default. */
+       dictionary when its own has no entry. */
     int dict1995;
     bst *fallback;
     int gflags, defexc, gain_base, gain_adj, aflags;
@@ -122,7 +122,9 @@ static bst *settle(bst *h, const build *b) {
     h->level = b->map->init_level ? b->map->init_level : 3;
     h->voice = b->voice;
     h->rate = 0;
-    h->dict1995 = 0;
+    /* On in this fork: 2006 English fills its dictionary gaps from 1995.
+       bst_set(h, "dict1995", 0) gives the original 2006 behaviour. */
+    h->dict1995 = 1;
     h->gflags = 0;
     h->defexc = 0x30;
     h->gain_base = 0x10;

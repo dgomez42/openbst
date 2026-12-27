@@ -102,7 +102,12 @@ bst_close(h);
 The whole interface is ten calls: `bst_builds`, `bst_open`,
 `bst_open_image`, `bst_open_images`, `bst_close`, `bst_rate`, `bst_set`,
 `bst_get`, `bst_length` and `bst_say`. The settings `bst_set` takes are
-`pitch`, `top`, `level`, `voice` and `rate`. `bst_open_image` opens a build
+`pitch`, `top`, `level`, `voice`, `rate` and `dict1995`. `dict1995` (on by
+default in this fork) lets the 2006 English build say a word the 1995 way when
+its own dictionary has no entry for it but the 1995 one does -- the 2006
+dictionary lost hundreds of entries, mostly u, v, w and y words such as "yes",
+"volume" and "Wednesday", which its rules then get wrong. Set it to 0 for the
+original 2006 behaviour; the self-test always does. `bst_open_image` opens a build
 over a caller's copy of an original binary instead of the tables compiled in,
 which is what the lift and its test compare against; the six 1998 builds keep
 their excitation and gain tables in the core module all of them share, so

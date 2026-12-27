@@ -74,6 +74,7 @@ static int write_one(FILE *out, const char *name, const char *dll,
     }
 
     bst *h = bst_open_images(name, image, (size_t)len, core, (size_t)corelen);
+    if (h) bst_set(h, "dict1995", 0);   /* golden is the original */
     if (!h) { fprintf(stderr, "selftest: cannot open %s\n", name); return 1; }
 
     char word[256];
@@ -139,6 +140,7 @@ static int check(const char *golden) {
         if (strcmp(open_as, name) != 0) {
             bst_close(h);
             h = bst_open(name);
+            if (h) bst_set(h, "dict1995", 0);   /* golden is the original */
             if (!h) {
                 fprintf(stderr, "selftest: no build named %s\n", name);
                 fclose(f);
